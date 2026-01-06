@@ -1,0 +1,1 @@
+Ошибка удаления пользователя с ID: None: get_courier_id_by_login() missing 2 required positional arguments: 'login' and 'password'

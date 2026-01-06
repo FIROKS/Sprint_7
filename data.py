@@ -1,7 +1,7 @@
-from helpers import register_new_courier_and_return_login_password, create_new_courier_data, generate_random_string
+from helpers import get_constant_courier_data
 
 
-COURIER_LOGIN_DATA = register_new_courier_and_return_login_password(create_new_courier_data())
+COURIER_LOGIN_DATA = get_constant_courier_data()
 
 SUCCESSFUL_CREATION_REQUEST_BODY = '{"ok":true}'
 CREATION_REQUEST_WITHOUT_ANY_PARAMS_BODY = 'Недостаточно данных для создания учетной записи'
