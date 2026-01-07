@@ -81,17 +81,6 @@ def get_list_for_create_courier_without_any_param():
                   list.append((data['login'], data['password'], '', 400))
     return list
 
-def get_list_for_create_courier_parameterize():
-    courier_data = create_new_courier_data()
-    # Создает список комбинаций без какого-то одного параметра
-    list = get_list_for_create_courier_without_any_param()
-    # Добавляет в список дополнительные случаи с дополнительными статус-кодами для полной проверки
-    list.extend([
-        (courier_data['login'], courier_data['password'], courier_data['first_name'], 201),
-        (courier_data['login'], courier_data['password'], courier_data['first_name'], 409)
-    ])
-    return list
-
 @allure.step('Создаем данные для одного заказа')
 def get_order_data(color=[]):
     string = generate_random_string()

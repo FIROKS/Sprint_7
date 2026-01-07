@@ -2,7 +2,8 @@ import allure
 import pytest
 import json
 
-from helpers import get_order_data
+from helpers import get_order_data, send_post_request
+from endpoints import Endpoints
 
 
 class TestCreateOrder:
@@ -13,7 +14,7 @@ class TestCreateOrder:
             get_order_data(['GREY'])
         ]
     )
-    def test_successful_order_with_one_color(self, firstName, lastName, address, metroStation, phone, rentTime, deliveryDate, comment, color, register_new_order_then_delete):
+    def test_successful_order_with_one_color(self, firstName, lastName, address, metroStation, phone, rentTime, deliveryDate, comment, color, delete_order_after_test):
         data = json.dumps({
             'firstName': firstName,
             'lastName': lastName,
@@ -25,12 +26,13 @@ class TestCreateOrder:
             'comment': comment,
             'color': color
         })
-        response = register_new_order_then_delete(data)
+        response = send_post_request(Endpoints.ORDER, data, 'Отправляем запрос на создание заказа')
+        delete_order_after_test.append(response.json()['track'])
 
         assert response.status_code == 201, 'Не удалось создать заказ с указанием одного цвета'
 
     @allure.title('Успешное оформление заказа с указанием обоих цветов')
-    def test_successful_order_with_both_colors(self, register_new_order_then_delete):
+    def test_successful_order_with_both_colors(self, delete_order_after_test):
         order = get_order_data(['BLACK', 'GREY'])
         data = json.dumps({
             'firstName': order[0],
@@ -43,12 +45,13 @@ class TestCreateOrder:
             'comment': order[7],
             'color': order[8]
         })
-        response = register_new_order_then_delete(data)
+        response = send_post_request(Endpoints.ORDER, data, 'Отправляем запрос на создание заказа')
+        delete_order_after_test.append(response.json()['track'])
 
         assert response.status_code == 201, 'Не удалось создать заказ с указанием обоих цветов'
 
     @allure.title('Успешное оформление заказа без указания цвета')
-    def test_successful_with_no_color(self, register_new_order_then_delete):
+    def test_successful_with_no_color(self, delete_order_after_test):
         order = get_order_data()
         data = json.dumps({
             'firstName': order[0],
@@ -61,12 +64,13 @@ class TestCreateOrder:
             'comment': order[7],
             'color': order[8]
         })
-        response = register_new_order_then_delete(data)
+        response = send_post_request(Endpoints.ORDER, data, 'Отправляем запрос на создание заказа')
+        delete_order_after_test.append(response.json()['track'])
 
         assert response.status_code == 201, 'Не удалось создать заказ без указания цвета'
 
     @allure.title('Тело ответа содержит поле "track"')
-    def test_respons_body_contains_track(self, register_new_order_then_delete):
+    def test_respons_body_contains_track(self, delete_order_after_test):
         order = get_order_data(['BLACK'])
         data = json.dumps({
             'firstName': order[0],
@@ -79,5 +83,7 @@ class TestCreateOrder:
             'comment': order[7],
             'color': order[8]
         })
-        response = register_new_order_then_delete(data)
+        response = send_post_request(Endpoints.ORDER, data, 'Отправляем запрос на создание заказа')
+        delete_order_after_test.append(response.json()['track'])
+
         assert response.status_code == 201 and 'track' in response.json(), 'Не удалось создать заказ без указания цвета'

@@ -1,0 +1,2 @@
+Удален пользователь с ID: 679184
+Ошибка удаления пользователя с ID: 679184: get_courier_id_by_login() missing 2 required positional arguments: 'login' and 'password'

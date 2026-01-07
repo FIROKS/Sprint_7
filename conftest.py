@@ -1,22 +1,16 @@
 import pytest
 
 from endpoints import Endpoints
-from helpers import register_new_courier, get_courier_id_by_login, delete_courier, send_post_request, send_put_request
+from helpers import get_courier_id_by_login, delete_courier, send_post_request, send_put_request
 from data import COURIER_LOGIN_DATA
 
 
-
 @pytest.fixture
-def register_new_courier_then_delete():
+def delete_courier_after_test():
     couriers_data = []
     id = None
-
-    def create_courier(payload):
-        courier = register_new_courier(payload)
-        couriers_data.append(courier)
-        return courier
     
-    yield create_courier
+    yield couriers_data
 
     for courier in couriers_data:
         try:
@@ -27,7 +21,7 @@ def register_new_courier_then_delete():
             print(f'Ошибка удаления пользователя с ID: {id}: {e}')
 
 @pytest.fixture(scope='session', autouse=True)
-def register_constant_courier_then_delete():
+def delete_courier_after_all_tests():
     yield
     id = None
     try:
@@ -38,15 +32,10 @@ def register_constant_courier_then_delete():
         print(f'Ошибка удаления пользователя с ID: {id}: {e}')
 
 @pytest.fixture
-def register_new_order_then_delete():
+def delete_order_after_test():
     tracks = []
-
-    def create_order(data):
-        order = send_post_request(Endpoints.ORDER, data, 'Отправляем запрос на создание заказа')
-        tracks.append(order.json()['track'])
-        return order
     
-    yield create_order
+    yield tracks
 
     for track in tracks:
         try:
